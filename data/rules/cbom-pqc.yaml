@@ -374,7 +374,7 @@
 
 - id: PQC-010
   name: "Algorithm outside the CNSA suites"
-  description: "The algorithm is recorded outside CNSA 2.0 and CNSA 1.0: DSA, EdDSA, a curve other than P-384 and P-521, a pairing-based scheme, finite-field DH below 3072 bits, ML-KEM-512 or 768, ML-DSA-44 or 65, SLH-DSA, AES-128, ChaCha20, or a hash the suites do not name. A National Security System may not rely on it; the December 2026 NSA advisory asks organisations to inventory exactly these."
+  description: "The algorithm is recorded outside CNSA 2.0 and CNSA 1.0: DSA, EdDSA, a curve other than P-384 and P-521, a pairing-based scheme, finite-field DH below 3072 bits, ML-KEM-512 or 768, ML-DSA-44 or 65, SLH-DSA, an RFC 10073 composite signature, AES-128, ChaCha20, or a hash the suites do not name. A National Security System may not rely on it; the December 2026 NSA advisory asks organisations to inventory exactly these."
   severity: low
   category: cbom-pqc
   policy: cnsa-2.0

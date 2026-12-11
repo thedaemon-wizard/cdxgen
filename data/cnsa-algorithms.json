@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-08",
-  "$comment": "CNSA 2.0 and CNSA 1.0 membership of the algorithms cdxgen inventories (cdxgen/cdxgen#4951). lib/inventory/cnsa.js resolves a component to one of the statuses below and writes cdx:crypto:cnsa:status; this file holds every fact and its source, and the module adds none of its own. The prime lengths of named Diffie-Hellman groups come from data/crypto-classical-strength.json. Resolution order: algorithm rows by OID, then by compact name (lower-case letters and digits only), then parameter-set rows by family and set, then key-size threshold rows by OID, then curve rows, then family rows. An asset that matches no row carries no status: membership is never guessed. P-384 and P-521 are the curves the NSA advisory names as acceptable during the transition; DSA, EdDSA, FFDH below 3072 bits, ML-KEM-512 and 768, ML-DSA-44 and 65, AES-128 and every pairing-friendly curve are recorded outside-cnsa. A member of both suites (AES-256, SHA-384) records the stronger cnsa-2.0 status; its row note says the CNSA 1.0 suite names it too. Row sources name the document that states the fact; the CNSA 2.0 FAQ states the suite and the 2033 transition terms, the 2 December 2026 NSA advisory states the inventory actions and the acceptable transition curves.",
+  "lastUpdated": "2026-12-11",
+  "$comment": "CNSA 2.0 and CNSA 1.0 membership of the algorithms cdxgen inventories (cdxgen/cdxgen#4951). lib/inventory/cnsa.js resolves a component to one of the statuses below and writes cdx:crypto:cnsa:status; this file holds every fact and its source, and the module adds none of its own. The prime lengths of named Diffie-Hellman groups come from data/crypto-classical-strength.json. Resolution order: algorithm rows by OID, then by compact name (lower-case letters and digits only), then parameter-set rows by family and set, then key-size threshold rows by OID, then curve rows, then family rows. An asset that matches no row carries no status: membership is never guessed. P-384 and P-521 are the curves the NSA advisory names as acceptable during the transition; DSA, EdDSA, FFDH below 3072 bits, ML-KEM-512 and 768, ML-DSA-44 and 65, AES-128, every pairing-friendly curve and every RFC 10073 composite ML-DSA signature are recorded outside-cnsa. A composite is decided by its family row, ahead of the curve and digest its name spells, because the CNSA 2.0 FAQ Ver. 2.2 makes no composite signature CNSA 2.0 compliant and the CNSA 1.0 suite names none. A member of both suites (AES-256, SHA-384) records the stronger cnsa-2.0 status; its row note says the CNSA 1.0 suite names it too. Row sources name the document that states the fact; the CNSA 2.0 FAQ states the suite and the 2033 transition terms, the 2 December 2026 NSA advisory states the inventory actions and the acceptable transition curves.",
   "source": {
     "document": "CNSA 2.0 Cybersecurity Advisory FAQ (U/OO/194427-22, PP-24-4014, December 2024 version), which names ML-KEM-1024 and ML-DSA-87, and the NSA advisory 'Immediate Actions Push Toward PQC' (2 December 2026)",
     "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSA_CNSA_2.0_FAQ_.PDF",
@@ -198,6 +198,11 @@
       "family": "XMSS",
       "status": "cnsa-2.0",
       "source": "CNSA 2.0 FAQ: the CNSA 2.0 suite names XMSS for firmware and software signing"
+    },
+    {
+      "family": "Composite-ML-DSA",
+      "status": "outside-cnsa",
+      "source": "CNSA 2.0 FAQ Ver. 2.2 (U/OO/6072712-26, PP-26-3194, October 2026), 'Hybrids and composites', pp. 27 to 30: the FAQ uses hybrid and composite interchangeably; where NSA has given public guidance on a hybrid, only the hybrid solution NSA identifies is CNSA 2.0 compliant, and the hybrids it names are key establishment (IKEv2 on page 29, symmetric-key hybrids such as RFC 8773 and RFC 8784 on page 30), none a signature; 'NSS systems using PKI should not use novel mechanisms to support multiple algorithms within a single certificate.' No CNSA 1.0 algorithm is a composite, so an RFC 10073 composite is in neither suite whatever its components and digest"
     }
   ],
   "thresholds": {
