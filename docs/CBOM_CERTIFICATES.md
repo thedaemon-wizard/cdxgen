@@ -239,10 +239,15 @@ recognise has no level: the field is left out, never defaulted to 0.
 
 ### Stateful hash-based signatures and composite names
 
-HSS-LMS, XMSS and XMSSMT (NIST SP 800-208) carry no NIST category: the
-publication defines none, so neither the scheme rows nor any of their 80
-approved parameter sets, the sixteen LM-OTS sets included, state a
-level. The OID of such a signature names the scheme and the set travels
+HSS-LMS, XMSS and XMSSMT (NIST SP 800-208) take their NIST category from
+NIST IR 8547 (final, October 2026) Table 3, which assigns it by hash
+function: 3 for SHA-256/192 and SHAKE256/192 (192 bits of classical
+security strength), 5 for SHA-256 and SHAKE256 (256 bits). SP 800-208
+itself states the security strength of a set and no category. Each of
+the 80 approved parameter sets, the sixteen LM-OTS sets included, carries
+the level of its hash function; the scheme rows carry none, so a
+sighting that names no set states no level. The OID of such a signature
+names the scheme and the set travels
 in the signature, so a detected set name (`XMSS-SHA2_10_256`,
 `LMOTS_SHA256_N32_W8`) refines the identity: the set goes into
 `parameterSetIdentifier` and the bom-ref, and the identity is keyed
